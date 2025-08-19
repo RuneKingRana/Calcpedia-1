@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Permutation & Combination Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/9.4.4/math.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Permutation & Combination</h1>
+        <div class="calculator-section glass-panel">
+            <div class="input-section">
+                <div class="input-group">
+                    <label>Total Items (n)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="n-value" min="0" step="1" placeholder="Enter n">
+                        <div class="glow-border"></div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Items to Choose (r)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="r-value" min="0" step="1" placeholder="Enter r">
+                        <div class="glow-border"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="operation-buttons">
+                <button class="glass-btn" id="permutation-btn" data-operation="permutation">
+                    <div class="btn-content">
+                        <span class="btn-text">nPr</span>
+                        <div class="btn-description">Permutation</div>
+                    </div>
+                    <div class="btn-glow"></div>
+                </button>
+                <button class="glass-btn" id="combination-btn" data-operation="combination">
+                    <div class="btn-content">
+                        <span class="btn-text">nCr</span>
+                        <div class="btn-description">Combination</div>
+                    </div>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+
+            <div class="results-section">
+                <div class="result-card glass-panel">
+                    <h3>Result</h3>
+                    <div class="result-display">
+                        <span id="result-value">0</span>
+                        <div class="formula-display" id="formula-display"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-card glass-panel">
+                    <h3>Formula Guide</h3>
+                    <div class="formula-guide">
+                        <div class="formula-item">
+                            <span class="formula-title">Permutation (nPr):</span>
+                            <span class="formula-text">n!/(n-r)!</span>
+                            <div class="formula-description">Order matters (e.g., selecting winners for 1st, 2nd, 3rd place)</div>
+                        </div>
+                        <div class="formula-item">
+                            <span class="formula-title">Combination (nCr):</span>
+                            <span class="formula-text">n!/[r!(n-r)!]</span>
+                            <div class="formula-description">Order doesn't matter (e.g., selecting team members)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-card glass-panel">
+                    <h3>Real-world Example</h3>
+                    <p id="example-text" class="example-text">Select an operation to see a practical example</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

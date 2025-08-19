@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator-card">
+            <h1>Age Calculator</h1>
+            
+            <div class="input-section">
+                <div class="date-input">
+                    <label>Birth Date</label>
+                    <input type="date" id="birthDate">
+                </div>
+            </div>
+
+            <button class="calculate-btn" id="calculateBtn">
+                <span class="btn-text">Calculate Age</span>
+                <i class="fas fa-calculator"></i>
+            </button>
+
+            <div class="results-section">
+                <div class="result-card primary">
+                    <div class="age-display">
+                        <div class="years">
+                            <span class="number" id="years">0</span>
+                            <span class="label">Years</span>
+                        </div>
+                        <div class="months">
+                            <span class="number" id="months">0</span>
+                            <span class="label">Months</span>
+                        </div>
+                        <div class="days">
+                            <span class="number" id="days">0</span>
+                            <span class="label">Days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="extra-info">
+                    <div class="info-card">
+                        <h3>Time Lived</h3>
+                        <div class="time-stats">
+                            <div class="stat" id="totalDays">
+                                <span class="value">0</span>
+                                <span class="label">Total Days</span>
+                            </div>
+                            <div class="stat" id="totalHours">
+                                <span class="value">0</span>
+                                <span class="label">Hours</span>
+                            </div>
+                            <div class="stat" id="totalMinutes">
+                                <span class="value">0</span>
+                                <span class="label">Minutes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Fun Facts</h3>
+                        <div class="facts-container" id="funFacts">
+                            <div class="fact">
+                                <i class="fas fa-heart"></i>
+                                <span id="heartbeats">0</span> heartbeats
+                            </div>
+                            <div class="fact">
+                                <i class="fas fa-moon"></i>
+                                <span id="fullMoons">0</span> full moons
+                            </div>
+                            <div class="fact">
+                                <i class="fas fa-sun"></i>
+                                <span id="sunrises">0</span> sunrises
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Birth Day Info</h3>
+                        <div class="birth-info">
+                            <div class="fact">
+                                <i class="fas fa-calendar-day"></i>
+                                <span>You were born on a <span id="birthDayName" class="highlight">-</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Next Milestone</h3>
+                        <div class="milestone" id="nextMilestone">
+                            <div class="milestone-icon">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <div class="milestone-info">
+                                <span class="milestone-title">Next Birthday</span>
+                                <span class="milestone-date" id="nextBirthday">-</span>
+                                <span class="milestone-day" id="nextBirthdayDay">-</span>
+                                <span class="milestone-countdown" id="birthdayCountdown">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

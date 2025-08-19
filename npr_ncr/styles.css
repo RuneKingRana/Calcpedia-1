@@ -1,0 +1,264 @@
+:root {
+    --primary: #00ffdd;
+    --secondary: #ff00bb;
+    --accent: #7700ff;
+    --background: #0a0a20;
+    --text: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--background), #000033);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 15px rgba(0, 255, 221, 0.3);
+    animation: glow 2s ease-in-out infinite;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: var(--glass-shadow);
+}
+
+.input-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    color: var(--primary);
+    text-shadow: 0 0 5px rgba(0, 255, 221, 0.3);
+}
+
+.input-wrapper {
+    position: relative;
+    border: 2px solid var(--glass-border);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--text);
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(0, 255, 221, 0.3);
+}
+
+.glow-border {
+    position: absolute;
+    inset: -2px;
+    border-radius: 10px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.input-wrapper:focus-within .glow-border {
+    opacity: 0.5;
+}
+
+.operation-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.glass-btn {
+    position: relative;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--glass-bg);
+    color: var(--text);
+    font-size: 1.2rem;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid var(--glass-border);
+}
+
+.btn-content {
+    position: relative;
+    z-index: 1;
+}
+
+.btn-glow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.glass-btn:hover .btn-glow {
+    opacity: 0.2;
+}
+
+.glass-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0, 255, 221, 0.2);
+}
+
+.btn-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: block;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.btn-description {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.result-card {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.result-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 1rem 0;
+    color: var(--primary);
+    text-shadow: 0 0 10px rgba(0, 255, 221, 0.5);
+}
+
+.formula-display {
+    font-size: 1.1rem;
+    color: var(--secondary);
+    margin-top: 0.5rem;
+    font-family: 'Courier New', monospace;
+}
+
+.info-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-card {
+    padding: 1.5rem;
+}
+
+.info-card h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 5px rgba(0, 255, 221, 0.3);
+}
+
+.formula-guide {
+    display: grid;
+    gap: 1rem;
+}
+
+.formula-item {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.formula-title {
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.formula-text {
+    font-family: 'Courier New', monospace;
+    color: var(--text);
+}
+
+.formula-description {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    color: var(--text);
+}
+
+@keyframes glow {
+    0% {
+        text-shadow: 0 0 5px rgba(0, 255, 221, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(0, 255, 221, 0.5);
+    }
+    100% {
+        text-shadow: 0 0 5px rgba(0, 255, 221, 0.3);
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .operation-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .result-display {
+        font-size: 2rem;
+    }
+}

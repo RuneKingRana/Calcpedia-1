@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Probability Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/chart.js" as="script">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Probability Calculator</h1>
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="basic">Basic Probability</button>
+            <button class="mode-btn" data-mode="conditional">Conditional</button>
+            <button class="mode-btn" data-mode="binomial">Binomial</button>
+            <button class="mode-btn" data-mode="bayes">Bayes' Theorem</button>
+        </div>
+
+        <div class="calculator-section">
+            <!-- Basic Probability -->
+            <div class="calc-mode active" id="basic-calc">
+                <div class="input-group">
+                    <label>Favorable Outcomes</label>
+                    <input type="number" id="favorable" min="0" step="1">
+                </div>
+                <div class="input-group">
+                    <label>Total Outcomes</label>
+                    <input type="number" id="total" min="1" step="1">
+                </div>
+            </div>
+
+            <!-- Conditional Probability -->
+            <div class="calc-mode" id="conditional-calc">
+                <div class="input-group">
+                    <label>P(A)</label>
+                    <input type="number" id="probA" min="0" max="1" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>P(B|A)</label>
+                    <input type="number" id="probBgivenA" min="0" max="1" step="0.01">
+                </div>
+            </div>
+
+            <!-- Binomial Probability -->
+            <div class="calc-mode" id="binomial-calc">
+                <div class="input-group">
+                    <label>Number of Trials (n)</label>
+                    <input type="number" id="trials" min="1" step="1">
+                </div>
+                <div class="input-group">
+                    <label>Success Probability (p)</label>
+                    <input type="number" id="probability" min="0" max="1" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Successes (k)</label>
+                    <input type="number" id="successes" min="0" step="1">
+                </div>
+            </div>
+
+            <!-- Bayes' Theorem -->
+            <div class="calc-mode" id="bayes-calc">
+                <div class="input-group">
+                    <label>P(A) Prior</label>
+                    <input type="number" id="prior" min="0" max="1" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>P(B|A) Likelihood</label>
+                    <input type="number" id="likelihood" min="0" max="1" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>P(B) Evidence</label>
+                    <input type="number" id="evidence" min="0" max="1" step="0.01">
+                </div>
+            </div>
+
+            <button class="calculate-btn">Calculate Probability</button>
+        </div>
+
+        <div class="results-section">
+            <div class="result-card">
+                <h3>Probability</h3>
+                <div class="probability-display">
+                    <span id="probability-result">0</span>
+                    <span class="probability-unit">%</span>
+                </div>
+            </div>
+
+            <div class="visualization-card">
+                <h3>Visualization</h3>
+                <canvas id="probabilityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-card">
+                <h3>Formula</h3>
+                <div id="formula-display" class="formula">P(A) = n(A) / n(S)</div>
+            </div>
+            <div class="info-card">
+                <h3>Interpretation</h3>
+                <p id="interpretation">Enter values to see the interpretation</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

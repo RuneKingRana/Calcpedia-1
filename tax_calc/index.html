@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tax Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Tax Calculator</h1>
+        <div class="calculator-section glass-panel">
+            <div class="tax-year-selector">
+                <button class="glass-btn active" data-year="2024">FY 2024-25</button>
+                <button class="glass-btn" data-year="2023">FY 2023-24</button>
+            </div>
+
+            <div class="regime-selector">
+                <button class="glass-btn active" data-regime="new">New Tax Regime</button>
+                <button class="glass-btn" data-regime="old">Old Tax Regime</button>
+            </div>
+
+            <div class="input-section">
+                <div class="input-group">
+                    <label>Annual Income</label>
+                    <div class="input-wrapper">
+                        <span class="currency">₹</span>
+                        <input type="number" id="income" min="0" step="1000" placeholder="Enter your annual income">
+                        <div class="glow-border"></div>
+                    </div>
+                </div>
+
+                <div class="old-regime-deductions">
+                    <h3>Deductions & Exemptions</h3>
+                    <div class="input-group">
+                        <label>Standard Deduction</label>
+                        <div class="input-wrapper">
+                            <span class="currency">₹</span>
+                            <input type="number" id="standard-deduction" value="50000" readonly>
+                            <div class="glow-border"></div>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>80C (PF, ELSS, LIC, etc.)</label>
+                        <div class="input-wrapper">
+                            <span class="currency">₹</span>
+                            <input type="number" id="80c" min="0" max="150000" step="1000" placeholder="Max: ₹1,50,000">
+                            <div class="glow-border"></div>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>80D (Health Insurance)</label>
+                        <div class="input-wrapper">
+                            <span class="currency">₹</span>
+                            <input type="number" id="80d" min="0" max="100000" step="1000" placeholder="Max: ₹1,00,000">
+                            <div class="glow-border"></div>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>HRA Exemption</label>
+                        <div class="input-wrapper">
+                            <span class="currency">₹</span>
+                            <input type="number" id="hra" min="0" step="1000" placeholder="Enter HRA exemption">
+                            <div class="glow-border"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="calculate-btn glass-btn">
+                    <div class="btn-content">
+                        <span class="btn-text">Calculate Tax</span>
+                        <div class="btn-glow"></div>
+                    </div>
+                </button>
+            </div>
+
+            <div class="results-section">
+                <div class="result-card glass-panel">
+                    <h3>Tax Summary</h3>
+                    <div class="tax-breakdown">
+                        <div class="breakdown-item">
+                            <span class="label">Taxable Income</span>
+                            <span class="value" id="taxable-income">₹0</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="label">Total Tax</span>
+                            <span class="value" id="total-tax">₹0</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="label">Cess (4%)</span>
+                            <span class="value" id="cess">₹0</span>
+                        </div>
+                        <div class="breakdown-item total">
+                            <span class="label">Final Tax Liability</span>
+                            <span class="value" id="final-tax">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tax-slab-card glass-panel">
+                    <h3>Applicable Tax Slabs</h3>
+                    <div class="slab-container" id="tax-slabs">
+                        <!-- Tax slabs will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="savings-section glass-panel">
+                <h3>Tax Savings</h3>
+                <div class="savings-comparison">
+                    <div class="regime-tax">
+                        <span class="label">New Regime</span>
+                        <span class="value" id="new-regime-tax">₹0</span>
+                    </div>
+                    <div class="regime-tax">
+                        <span class="label">Old Regime</span>
+                        <span class="value" id="old-regime-tax">₹0</span>
+                    </div>
+                    <div class="savings-amount">
+                        <span class="label">You Save</span>
+                        <span class="value" id="tax-savings">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

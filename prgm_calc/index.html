@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programmer's Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Consolas', monospace;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(45deg, #1a1a2e, #16213e);
+            color: #fff;
+        }
+
+        .calculator {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 500px;
+            width: 95%;
+        }
+
+        .converter-container {
+            margin-bottom: 20px;
+        }
+
+        .dropdown-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 20px;
+        }
+
+        .dropdown-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dropdown-label {
+            font-size: 0.9em;
+            color: #4a9eff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        select:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        select option {
+            background: #16213e;
+            color: #fff;
+        }
+
+        .display-screens {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .screen {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .screen-label {
+            font-size: 0.8em;
+            color: #4a9eff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .screen-value {
+            font-size: 2em;
+            color: #fff;
+            font-family: 'Consolas', monospace;
+            word-break: break-all;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            padding: 15px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 200%;
+            height: 200%;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .operator {
+            background: rgba(74, 158, 255, 0.2);
+            color: #4a9eff;
+        }
+
+        .equals {
+            background: rgba(213, 152, 46, 0.2);
+            color: #f38508;
+        }
+
+        .clear {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+        }
+
+        .disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="converter-container">
+            <div class="dropdown-container">
+                <div class="dropdown-group">
+                    <label class="dropdown-label">Convert From</label>
+                    <select id="fromBase" onchange="updateConversion()">
+                        <option value="hex">Hexadecimal</option>
+                        <option value="dec" selected>Decimal</option>
+                        <option value="oct">Octal</option>
+                        <option value="bin">Binary</option>
+                    </select>
+                </div>
+                <div class="dropdown-group">
+                    <label class="dropdown-label">Convert To</label>
+                    <select id="toBase" onchange="updateConversion()">
+                        <option value="hex">Hexadecimal</option>
+                        <option value="dec">Decimal</option>
+                        <option value="oct">Octal</option>
+                        <option value="bin" selected>Binary</option>
+                    </select>
+                </div>
+            </div>
+            <div class="display-screens">
+                <div class="screen">
+                    <div class="screen-label">Input</div>
+                    <div id="inputDisplay" class="screen-value">0</div>
+                </div>
+                <div class="screen">
+                    <div class="screen-label">Result</div>
+                    <div id="resultDisplay" class="screen-value">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="backspace()">⌫</button>
+            <button onclick="toggleSign()">±</button>
+            <button class="operator" onclick="setTargetBase('hex')">HEX</button>
+            
+            <button onclick="appendToDisplay('7')">7</button>
+            <button onclick="appendToDisplay('8')">8</button>
+            <button onclick="appendToDisplay('9')">9</button>
+            <button class="operator" onclick="setTargetBase('dec')">DEC</button>
+            
+            <button onclick="appendToDisplay('4')">4</button>
+            <button onclick="appendToDisplay('5')">5</button>
+            <button onclick="appendToDisplay('6')">6</button>
+            <button class="operator" onclick="setTargetBase('oct')">OCT</button>
+            
+            <button onclick="appendToDisplay('1')">1</button>
+            <button onclick="appendToDisplay('2')">2</button>
+            <button onclick="appendToDisplay('3')">3</button>
+            <button class="operator" onclick="setTargetBase('bin')">BIN</button>
+            
+            <button onclick="appendToDisplay('A')" id="btnA" class="hex-btn">A</button>
+            <button onclick="appendToDisplay('0')">0</button>
+            <button onclick="appendToDisplay('B')" id="btnB" class="hex-btn">B</button>
+            <button class="equals" onclick="showResult()">=</button>
+        </div>
+    </div>
+
+    <script>
+        let currentNumber = '';
+        const fromBaseSelect = document.getElementById('fromBase');
+        const toBaseSelect = document.getElementById('toBase');
+        const inputDisplay = document.getElementById('inputDisplay');
+        const resultDisplay = document.getElementById('resultDisplay');
+        const hexButtons = document.querySelectorAll('.hex-btn');
+
+        function updateConversion() {
+            if (currentNumber === '') {
+                inputDisplay.textContent = '0';
+                resultDisplay.textContent = '0';
+                return;
+            }
+
+            const fromBase = fromBaseSelect.value;
+            const toBase = toBaseSelect.value;
+
+            // Convert input to decimal first
+            let decValue;
+            switch(fromBase) {
+                case 'hex':
+                    decValue = parseInt(currentNumber, 16);
+                    break;
+                case 'dec':
+                    decValue = parseInt(currentNumber, 10);
+                    break;
+                case 'oct':
+                    decValue = parseInt(currentNumber, 8);
+                    break;
+                case 'bin':
+                    decValue = parseInt(currentNumber, 2);
+                    break;
+            }
+
+            if (!isNaN(decValue)) {
+                // Format input number
+                inputDisplay.textContent = currentNumber.toUpperCase();
+
+                // Convert to target base
+                let result;
+                switch(toBase) {
+                    case 'hex':
+                        result = decValue.toString(16).toUpperCase();
+                        break;
+                    case 'dec':
+                        result = decValue.toString(10);
+                        break;
+                    case 'oct':
+                        result = decValue.toString(8);
+                        break;
+                    case 'bin':
+                        result = decValue.toString(2);
+                        break;
+                }
+                resultDisplay.textContent = result;
+            }
+        }
+
+        function appendToDisplay(value) {
+            const btn = event.target;
+            btn.classList.add('pulse');
+            setTimeout(() => btn.classList.remove('pulse'), 300);
+
+            const fromBase = fromBaseSelect.value;
+            if (fromBase === 'bin' && !['0', '1'].includes(value)) return;
+            if (fromBase === 'oct' && parseInt(value) >= 8) return;
+            if (fromBase === 'dec' && !['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(value)) return;
+
+            currentNumber += value;
+            updateConversion();
+        }
+
+        function clearDisplay() {
+            currentNumber = '';
+            updateConversion();
+        }
+
+        function backspace() {
+            currentNumber = currentNumber.slice(0, -1);
+            updateConversion();
+        }
+
+        function toggleSign() {
+            if (currentNumber === '') return;
+            const fromBase = fromBaseSelect.value;
+            let decValue = parseInt(currentNumber, fromBase === 'hex' ? 16 : fromBase === 'oct' ? 8 : fromBase === 'bin' ? 2 : 10);
+            decValue = -decValue;
+            currentNumber = decValue.toString();
+            updateConversion();
+        }
+
+        function setTargetBase(base) {
+            // Update the 'Convert To' dropdown
+            toBaseSelect.value = base;
+            
+            // Add pulse animation to the clicked button
+            const btn = event.target;
+            btn.classList.add('pulse');
+            setTimeout(() => btn.classList.remove('pulse'), 300);
+
+            // Update the conversion immediately
+            updateConversion();
+        }
+
+        function showResult() {
+            // Add pulse animation to equals button
+            const btn = event.target;
+            btn.classList.add('pulse');
+            setTimeout(() => btn.classList.remove('pulse'), 300);
+
+            // The result is already shown by updateConversion()
+            // but we can add a highlight effect to the result
+            resultDisplay.style.transition = 'all 0.3s ease';
+            resultDisplay.style.backgroundColor = 'rgba(46, 213, 115, 0.2)';
+            setTimeout(() => {
+                resultDisplay.style.backgroundColor = 'transparent';
+            }, 300);
+        }
+
+        // Update hex buttons based on selected base
+        fromBaseSelect.addEventListener('change', function() {
+            hexButtons.forEach(btn => {
+                if (fromBaseSelect.value === 'hex') {
+                    btn.classList.remove('disabled');
+                    btn.disabled = false;
+                } else {
+                    btn.classList.add('disabled');
+                    btn.disabled = true;
+                }
+            });
+        });
+
+        // Initialize the converter
+        updateConversion();
+    </script>
+</body>
+</html>

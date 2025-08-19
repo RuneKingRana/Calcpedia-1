@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic GPA/CGPA Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>GPA/CGPA Calculator</h1>
+        <div class="input-section">
+            <div class="subject-count">
+                <label for="subjectCount">Number of Subjects:</label>
+                <input type="number" id="subjectCount" min="1" class="futuristic-input">
+            </div>
+            
+            <div class="dropdown-section">
+                <div class="dropdown-container">
+                    <label for="dropdown1">First Option:</label>
+                    <select id="dropdown1" class="futuristic-select">
+                        <option value="">Select Option</option>
+                        <option value="grade">Grade</option>
+                        <option value="points">Points</option>
+                        <option value="credit">Credit</option>
+                    </select>
+                </div>
+                
+                <div class="dropdown-container">
+                    <label for="dropdown2">Second Option:</label>
+                    <select id="dropdown2" class="futuristic-select">
+                        <option value="">Select Option</option>
+                        <option value="credit">Credit</option>
+                        <option value="creditPoints">Credit Points</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div id="subjectInputs" class="subject-inputs"></div>
+
+        <button id="calculateBtn" class="calculate-btn">Calculate CGPA</button>
+
+        <div id="result" class="result-section">
+            <h2>Your CGPA: <span id="cgpaValue">-</span></h2>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html> 

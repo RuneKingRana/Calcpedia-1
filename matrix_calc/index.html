@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/9.4.4/math.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Matrix Calculator</h1>
+        <div class="matrix-controls">
+            <div class="dimension-controls">
+                <label>Matrix A Dimensions:</label>
+                <input type="number" id="rowsA" value="2" min="1" max="5">
+                <span>×</span>
+                <input type="number" id="colsA" value="2" min="1" max="5">
+                <button onclick="createMatrixA()" class="glow-button">Create Matrix A</button>
+            </div>
+            <div class="dimension-controls">
+                <label>Matrix B Dimensions:</label>
+                <input type="number" id="rowsB" value="2" min="1" max="5">
+                <span>×</span>
+                <input type="number" id="colsB" value="2" min="1" max="5">
+                <button onclick="createMatrixB()" class="glow-button">Create Matrix B</button>
+            </div>
+        </div>
+
+        <div class="matrices-container">
+            <div class="matrix-input">
+                <h3>Matrix A</h3>
+                <div id="matrixA" class="matrix"></div>
+            </div>
+            <div class="matrix-input">
+                <h3>Matrix B</h3>
+                <div id="matrixB" class="matrix"></div>
+            </div>
+        </div>
+
+        <div class="operations">
+            <button onclick="addMatrices()" class="neon-button">Add (A + B)</button>
+            <button onclick="subtractMatrices()" class="neon-button">Subtract (A - B)</button>
+            <button onclick="multiplyMatrices()" class="neon-button">Multiply (A × B)</button>
+            <button onclick="inverseMatrix('A')" class="neon-button">Inverse A</button>
+            <button onclick="inverseMatrix('B')" class="neon-button">Inverse B</button>
+            <button onclick="transposeMatrix('A')" class="neon-button">Transpose A</button>
+            <button onclick="transposeMatrix('B')" class="neon-button">Transpose B</button>
+            <button onclick="determinant('A')" class="neon-button">Det(A)</button>
+            <button onclick="determinant('B')" class="neon-button">Det(B)</button>
+        </div>
+
+        <div class="result-container">
+            <h3>Result</h3>
+            <div id="result" class="matrix"></div>
+        </div>
+
+        <!-- Add modal structure -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <p id="modal-message"></p>
+                <button onclick="closeModal()" class="glow-button">OK</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

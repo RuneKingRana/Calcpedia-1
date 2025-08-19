@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMR Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator-card">
+            <h1>BMR Calculator</h1>
+            <div class="input-section">
+                <div class="gender-select">
+                    <button class="gender-btn active" data-gender="male">
+                        <i class="fas fa-mars"></i> Male
+                    </button>
+                    <button class="gender-btn" data-gender="female">
+                        <i class="fas fa-venus"></i> Female
+                    </button>
+                </div>
+
+                <div class="input-group">
+                    <label>Age</label>
+                    <div class="slider-container">
+                        <input type="range" id="age" min="15" max="80" value="25">
+                        <span class="value-display"></span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Height (cm)</label>
+                    <input type="number" id="height" placeholder="Height">
+                </div>
+
+                <div class="input-group">
+                    <label>Weight (kg)</label>
+                    <input type="number" id="weight" placeholder="Weight">
+                </div>
+
+                <div class="activity-level">
+                    <label>Activity Level</label>
+                    <select id="activity">
+                        <option value="1.2">Sedentary</option>
+                        <option value="1.375">Light Exercise</option>
+                        <option value="1.55">Moderate Exercise</option>
+                        <option value="1.725">Heavy Exercise</option>
+                        <option value="1.9">Athlete</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="result-card primary">
+                    <h2>Your BMR</h2>
+                    <div class="bmr-value" id="bmr">0</div>
+                    <p>calories/day at rest</p>
+                </div>
+
+                <div class="goals-grid">
+                    <div class="goal-card">
+                        <h3>Weight Loss</h3>
+                        <div class="calories" id="weightLoss">0</div>
+                        <p>calories/day</p>
+                    </div>
+                    <div class="goal-card">
+                        <h3>Maintenance</h3>
+                        <div class="calories" id="maintenance">0</div>
+                        <p>calories/day</p>
+                    </div>
+                    <div class="goal-card">
+                        <h3>Weight Gain</h3>
+                        <div class="calories" id="weightGain">0</div>
+                        <p>calories/day</p>
+                    </div>
+                </div>
+
+                <div class="macro-section">
+                    <h3>Recommended Macros</h3>
+                    <div class="macro-grid">
+                        <div class="macro-card">
+                            <div class="macro-label">Protein</div>
+                            <div class="macro-value" id="protein">0g</div>
+                        </div>
+                        <div class="macro-card">
+                            <div class="macro-label">Carbs</div>
+                            <div class="macro-value" id="carbs">0g</div>
+                        </div>
+                        <div class="macro-card">
+                            <div class="macro-label">Fats</div>
+                            <div class="macro-value" id="fats">0g</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://kit.fontawesome.com/your-code.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

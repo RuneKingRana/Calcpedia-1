@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Difference Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator-card">
+            <h1>Date Difference Calculator</h1>
+            
+            <div class="input-section">
+                <div class="date-input start">
+                    <label>Start Date</label>
+                    <input type="date" id="startDate">
+                    <div class="date-info">
+                        <i class="fas fa-calendar-day"></i>
+                        <span id="startDayName" class="day-name">Select a date</span>
+                    </div>
+                </div>
+
+                <div class="swap-dates">
+                    <button id="swapBtn" class="swap-btn">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+                </div>
+
+                <div class="date-input end">
+                    <label>End Date</label>
+                    <input type="date" id="endDate">
+                    <div class="date-info">
+                        <i class="fas fa-calendar-day"></i>
+                        <span id="endDayName" class="day-name">Select a date</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="calculate-btn" id="calculateBtn">
+                <span class="btn-text">Calculate Difference</span>
+                <i class="fas fa-calculator"></i>
+            </button>
+
+            <div class="results-section">
+                <div class="result-card primary">
+                    <div class="time-diff-display">
+                        <div class="years">
+                            <span class="number" id="years">0</span>
+                            <span class="label">Years</span>
+                        </div>
+                        <div class="months">
+                            <span class="number" id="months">0</span>
+                            <span class="label">Months</span>
+                        </div>
+                        <div class="days">
+                            <span class="number" id="days">0</span>
+                            <span class="label">Days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="extra-info">
+                    <div class="info-card">
+                        <h3>Total Time</h3>
+                        <div class="time-stats">
+                            <div class="stat">
+                                <span class="value" id="totalWeeks">0</span>
+                                <span class="label">Weeks</span>
+                            </div>
+                            <div class="stat">
+                                <span class="value" id="totalDays">0</span>
+                                <span class="label">Days</span>
+                            </div>
+                            <div class="stat">
+                                <span class="value" id="totalHours">0</span>
+                                <span class="label">Hours</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Business Days</h3>
+                        <div class="business-info">
+                            <div class="stat">
+                                <span class="value" id="workingDays">0</span>
+                                <span class="label">Working Days</span>
+                            </div>
+                            <div class="stat">
+                                <span class="value" id="weekends">0</span>
+                                <span class="label">Weekends</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Fun Facts</h3>
+                        <div class="facts-container">
+                            <div class="fact">
+                                <i class="fas fa-moon"></i>
+                                <span><span id="fullMoons">0</span> full moons</span>
+                            </div>
+                            <div class="fact">
+                                <i class="fas fa-sun"></i>
+                                <span><span id="sunrises">0</span> sunrises</span>
+                            </div>
+                            <div class="fact">
+                                <i class="fas fa-plane"></i>
+                                <span><span id="flights">0</span> times around Earth</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Tip Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator glass-panel">
+            <h1>Smart Tip Calculator</h1>
+            
+            <div class="bill-section">
+                <div class="input-group">
+                    <label>Bill Amount</label>
+                    <div class="currency-input">
+                        <span class="currency">₹</span>
+                        <input type="number" id="billAmount" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Manual Tip Amount</label>
+                    <div class="currency-input">
+                        <span class="currency">₹</span>
+                        <input type="number" id="manualTip" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-section glass-panel">
+                <h3>Tip Percentage</h3>
+                <div class="tip-buttons">
+                    <button class="tip-btn" data-tip="10">10%</button>
+                    <button class="tip-btn" data-tip="15">15%</button>
+                    <button class="tip-btn active" data-tip="20">20%</button>
+                    <button class="tip-btn" data-tip="25">25%</button>
+                    <div class="custom-tip">
+                        <input type="number" id="customTip" placeholder="Custom %" min="0" max="100">
+                        <span class="percent">%</span>
+                    </div>
+                </div>
+                
+                <div class="service-rating">
+                    <h4>Rate the Service</h4>
+                    <div class="rating-stars">
+                        <i class="fas fa-star" data-rating="1"></i>
+                        <i class="fas fa-star" data-rating="2"></i>
+                        <i class="fas fa-star" data-rating="3"></i>
+                        <i class="fas fa-star" data-rating="4"></i>
+                        <i class="fas fa-star" data-rating="5"></i>
+                    </div>
+                    <span class="rating-text">Good (Suggested: 20%)</span>
+                </div>
+            </div>
+
+            <div class="split-section glass-panel">
+                <h3>Split Bill</h3>
+                <div class="split-control">
+                    <button class="split-btn" id="decreaseSplit">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <div class="people-count">
+                        <span id="splitCount">1</span>
+                        <span class="people-text">people</span>
+                    </div>
+                    <button class="split-btn" id="increaseSplit">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="results-section glass-panel">
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="label">Tip Amount</span>
+                        <span class="amount" id="tipAmount">₹0.00</span>
+                        <span class="per-person" id="tipPerPerson">(₹0.00 / person)</span>
+                    </div>
+                    <div class="result-item highlight">
+                        <span class="label">Total Amount</span>
+                        <span class="amount" id="totalAmount">₹0.00</span>
+                        <span class="per-person" id="totalPerPerson">(₹0.00 / person)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <div class="feature-grid">
+                    <button class="feature-btn" id="roundUpBtn">
+                        <i class="fas fa-arrow-up"></i>
+                        Round Up
+                    </button>
+                    <button class="feature-btn" id="splitEvenlyBtn">
+                        <i class="fas fa-equals"></i>
+                        Split Evenly
+                    </button>
+                    <button class="feature-btn" id="splitCustomBtn">
+                        <i class="fas fa-sliders-h"></i>
+                        Custom Split
+                    </button>
+                    <button class="feature-btn" id="saveBtn">
+                        <i class="fas fa-save"></i>
+                        Save Bill
+                    </button>
+                </div>
+            </div>
+
+            <div class="history-section glass-panel" id="historyPanel" style="display: none;">
+                <h3>Recent Bills</h3>
+                <div class="history-list" id="historyList">
+                    <!-- History items will be added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Split Modal -->
+    <div class="modal" id="customSplitModal">
+        <div class="modal-content glass-panel">
+            <h3>Custom Split</h3>
+            <div class="custom-split-list" id="customSplitList">
+                <!-- Custom split inputs will be added here -->
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn" id="cancelCustomSplit">Cancel</button>
+                <button class="modal-btn primary" id="applyCustomSplit">Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

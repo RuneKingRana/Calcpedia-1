@@ -1,0 +1,626 @@
+:root {
+    --primary: #00ffdd;
+    --secondary: #ff00bb;
+    --accent: #7700ff;
+    --bg-dark: #0a0a1f;
+    --bg-light: #1a1a3f;
+}
+
+body {
+    margin: 0;
+    padding: 2rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--bg-dark), var(--bg-light));
+    color: white;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary);
+    text-shadow: 0 0 20px var(--primary);
+    margin-bottom: 2rem;
+}
+
+.instructions {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(77, 255, 219, 0.2);
+}
+
+.instructions ul {
+    list-style-type: none;
+    padding-left: 1rem;
+}
+
+.instructions li::before {
+    content: '•';
+    color: var(--primary);
+    margin-right: 0.5rem;
+}
+
+.equation-builder {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.left-side, .right-side {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid rgba(77, 255, 219, 0.2);
+}
+
+.equation-separator {
+    font-size: 3rem;
+    color: var(--secondary);
+    text-shadow: 0 0 15px var(--secondary);
+    margin-top: 3rem;
+    font-weight: bold;
+}
+
+.terms {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.term {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem;
+    border-radius: 10px;
+    animation: slideIn 0.3s ease;
+    border: 1px solid rgba(77, 255, 219, 0.2);
+}
+
+.term input {
+    width: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--primary);
+    color: white;
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.term input:focus {
+    outline: none;
+    box-shadow: 0 0 15px var(--primary);
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.term .variable {
+    font-size: 1.3rem;
+    color: var(--secondary);
+    text-shadow: 0 0 10px var(--secondary);
+    font-weight: bold;
+    margin: 0 0.3rem;
+}
+
+.term select {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--secondary);
+    color: white;
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 2rem;
+    margin-left: -0.3rem;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff47b6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1.2rem;
+}
+
+.term select:focus {
+    outline: none;
+    box-shadow: 0 0 15px var(--secondary);
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.term select option {
+    background: rgba(10, 10, 31, 0.95);
+    color: white;
+    padding: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.term-remove {
+    background: rgba(255, 0, 0, 0.2);
+    border: none;
+    color: #ff4444;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.term-remove:hover {
+    background: rgba(255, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+/* Button Styles */
+.add-term-btn, .solve-btn, .clear-btn, .control-btn {
+    position: relative;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn-text {
+    position: relative;
+    z-index: 1;
+}
+
+.btn-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    background: var(--primary);
+    border-radius: 50%;
+    transition: all 0.5s ease;
+    opacity: 0;
+}
+
+.add-term-btn:hover, .solve-btn:hover, .clear-btn:hover, .control-btn:hover {
+    color: black;
+}
+
+.add-term-btn:hover .btn-glow,
+.solve-btn:hover .btn-glow,
+.clear-btn:hover .btn-glow,
+.control-btn:hover .btn-glow {
+    width: 200%;
+    height: 200%;
+    opacity: 1;
+}
+
+.solve-btn {
+    border-color: var(--secondary);
+    color: var(--secondary);
+}
+
+.solve-btn .btn-glow {
+    background: var(--secondary);
+}
+
+.clear-btn {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.clear-btn .btn-glow {
+    background: var(--accent);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.result-card {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid rgba(77, 255, 219, 0.2);
+}
+
+.result-card h3 {
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary);
+    margin-top: 0;
+}
+
+.equation-text {
+    font-size: 1.5rem;
+    color: var(--secondary);
+    text-shadow: 0 0 10px var(--secondary);
+}
+
+.solutions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.solution {
+    background: rgba(0, 255, 221, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 255, 221, 0.3);
+}
+
+.visual-section {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2rem;
+    border-radius: 15px;
+    margin: 2rem 0;
+    border: 1px solid rgba(77, 255, 219, 0.2);
+}
+
+.visual-section h3 {
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary);
+    margin-top: 0;
+}
+
+.graph-info {
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+#graphCanvas {
+    width: 100%;
+    height: 400px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    margin: 1rem 0;
+}
+
+.graph-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+}
+
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg-dark);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 20px var(--primary);
+    max-width: 500px;
+    width: 90%;
+}
+
+.close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    color: var(--primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close:hover {
+    color: white;
+    text-shadow: 0 0 10px var(--primary);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1200px) {
+    .container {
+        width: 95%;
+        padding: 1rem;
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .results {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .equation-builder {
+        gap: 1.5rem;
+    }
+
+    #graphCanvas {
+        height: 350px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .equation-builder {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .left-side, .right-side {
+        width: 100%;
+        max-width: none;
+    }
+
+    .equation-separator {
+        margin: 0.5rem 0;
+        font-size: 2.5rem;
+    }
+
+    .term {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 0.8rem;
+    }
+
+    .term input {
+        width: 100px;
+        padding: 0.6rem;
+        font-size: 1rem;
+    }
+
+    .term select {
+        padding: 0.6rem;
+        font-size: 1rem;
+        padding-right: 1.8rem;
+    }
+
+    .term .variable {
+        font-size: 1.2rem;
+    }
+
+    .term-remove {
+        width: 25px;
+        height: 25px;
+        font-size: 1rem;
+    }
+
+    .controls {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .solve-btn, .clear-btn {
+        width: 100%;
+    }
+
+    .add-term-btn {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    .result-card {
+        padding: 1rem;
+    }
+
+    #equationDisplay {
+        font-size: 1.2rem;
+        padding: 1rem;
+    }
+
+    .solutions-list {
+        font-size: 0.9rem;
+    }
+
+    .graph-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .control-btn {
+        flex: 1;
+        min-width: 120px;
+    }
+
+    #graphCanvas {
+        height: 300px;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 1.5rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .instructions {
+        font-size: 0.9rem;
+        padding: 1rem;
+    }
+
+    .term {
+        padding: 0.6rem;
+    }
+
+    .term input {
+        width: 80px;
+        padding: 0.5rem;
+    }
+
+    .term select {
+        padding: 0.5rem;
+        padding-right: 1.5rem;
+    }
+
+    #equationDisplay {
+        font-size: 1rem;
+        padding: 0.8rem;
+    }
+
+    .graph-controls button {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    #graphCanvas {
+        height: 250px;
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) {
+    .term input, .term select {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    .btn-glow {
+        display: none; /* Disable glow effects on touch devices */
+    }
+
+    .add-term-btn:active, .solve-btn:active, .clear-btn:active, .control-btn:active {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+
+    .term-remove {
+        min-width: 35px; /* Larger touch target */
+        min-height: 35px;
+    }
+}
+
+/* High DPI Screens */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .term, .result-card, .visual-section {
+        backdrop-filter: blur(15px);
+    }
+
+    .btn-glow {
+        filter: blur(10px);
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary: #00ffdd;
+        --secondary: #ff00bb;
+        --accent: #7700ff;
+        --bg-dark: #0a0a1f;
+        --bg-light: #1a1a3f;
+    }
+}
+
+/* Landscape Mode */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    body {
+        padding: 0.5rem;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    h1 {
+        grid-column: 1 / -1;
+        margin-bottom: 1rem;
+    }
+
+    .instructions {
+        grid-column: 1 / -1;
+        margin-bottom: 1rem;
+    }
+
+    .equation-builder {
+        grid-column: 1 / -1;
+    }
+
+    .controls {
+        grid-column: 1 / -1;
+        flex-direction: row;
+    }
+
+    .results {
+        grid-column: 1;
+    }
+
+    .visual-section {
+        grid-column: 2;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    .btn-glow, .term-remove, .graph-controls {
+        display: none;
+    }
+
+    .result-card, .visual-section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}

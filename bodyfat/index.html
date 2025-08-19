@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body Fat Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <h1>Body Fat Calculator</h1>
+            <div class="input-group">
+                <div class="gender-select">
+                    <label>Gender</label>
+                    <div class="gender-buttons">
+                        <button class="gender-btn active" data-gender="male">Male</button>
+                        <button class="gender-btn" data-gender="female">Female</button>
+                    </div>
+                </div>
+
+                <div class="measurement-group">
+                    <div class="input-field">
+                        <label for="height">Height</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="height" placeholder="Enter height">
+                            <select id="height-unit" class="unit-select">
+                                <option value="cm">cm</option>
+                                <option value="inch">inch</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="neck">Neck Circumference</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="neck" placeholder="Measure around neck">
+                            <select id="neck-unit" class="unit-select">
+                                <option value="cm">cm</option>
+                                <option value="inch">inch</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="waist">Waist Circumference</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="waist" placeholder="Measure at naval level">
+                            <select id="waist-unit" class="unit-select">
+                                <option value="cm">cm</option>
+                                <option value="inch">inch</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-field hip-field" style="display: none;">
+                        <label for="hip">Hip Circumference</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="hip" placeholder="Measure at widest point">
+                            <select id="hip-unit" class="unit-select">
+                                <option value="cm">cm</option>
+                                <option value="inch">inch</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="calculate" class="glow-button">Calculate Body Fat %</button>
+            </div>
+
+            <div class="result" id="result">
+                <div class="fat-value">
+                    <span>Body Fat Percentage:</span>
+                    <h2 id="fat-number">--.--<small>%</small></h2>
+                </div>
+                <div class="fat-category">
+                    <span class="category-text">Category: </span>
+                    <span id="category-value">--</span>
+                </div>
+                <div class="fat-scale">
+                    <div class="scale-marker essential">
+                        <div class="marker"></div>
+                        <span>Essential</span>
+                    </div>
+                    <div class="scale-marker athlete">
+                        <div class="marker"></div>
+                        <span>Athlete</span>
+                    </div>
+                    <div class="scale-marker fitness">
+                        <div class="marker"></div>
+                        <span>Fitness</span>
+                    </div>
+                    <div class="scale-marker average">
+                        <div class="marker"></div>
+                        <span>Average</span>
+                    </div>
+                    <div class="scale-marker obese">
+                        <div class="marker"></div>
+                        <span>Obese</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

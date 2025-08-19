@@ -1,0 +1,224 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f1729, #1a1f35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+.calculator {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #00ffdd;
+    text-shadow: 0 0 10px rgba(0, 255, 221, 0.5);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-with-unit {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.input-with-unit input {
+    flex: 1;
+}
+
+label {
+    color: #ff00bb;
+    font-size: 0.9em;
+}
+
+input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 12px;
+    color: #fff;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #00ffdd;
+    box-shadow: 0 0 10px rgba(0, 255, 221, 0.3);
+}
+
+.unit-select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 12px;
+    color: #fff;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 80px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2300ffdd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 16px;
+    padding-right: 32px;
+}
+
+.unit-select:focus {
+    outline: none;
+    border-color: #00ffdd;
+    box-shadow: 0 0 10px rgba(0, 255, 221, 0.3);
+}
+
+.unit-select option {
+    background: #1a1f35;
+    color: #fff;
+}
+
+.glow-button {
+    background: linear-gradient(45deg, #00ffdd, #7700ff);
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.glow-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0, 255, 221, 0.5);
+}
+
+.result {
+    margin-top: 30px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.result.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.bmi-value {
+    margin-bottom: 20px;
+}
+
+.bmi-value h2 {
+    font-size: 3em;
+    text-shadow: 0 0 10px currentColor;
+    margin-top: 10px;
+    transition: color 0.3s ease;
+}
+
+.bmi-category {
+    margin-bottom: 30px;
+}
+
+.category-text {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#category-value {
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+/* BMI Category Colors */
+.bmi-underweight {
+    color: #00ffff; /* Sky color */
+}
+
+.bmi-normal {
+    color: #7700ff; /* Purple color */
+}
+
+.bmi-overweight {
+    color: #ff00bb; /* Pink color */
+}
+
+.bmi-obese {
+    color: #ff8800; /* Orange color */
+}
+
+.bmi-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding: 20px 0;
+}
+
+.scale-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.marker {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.underweight .marker { background-color: #00ffdd; }
+.normal .marker { background-color: #7700ff; }
+.overweight .marker { background-color: #ff00bb; }
+.obese .marker { background-color: #ff8800;}
+
+.scale-marker span {
+    font-size: 0.8em;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.scale-marker.active .marker {
+    transform: scale(1.5);
+    box-shadow: 0 0 10px currentColor;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dynamic Equation Solver</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/9.4.4/math.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Dynamic Equation Solver</h1>
+        
+        <div class="instructions">
+            <p>Build your equation by adding terms on both sides. Each term can have:</p>
+            <ul>
+                <li>A coefficient (e.g., 2, -3, 0.5)</li>
+                <li>A power of x (0 means constant, 1 means x, 2 means x², etc.)</li>
+            </ul>
+        </div>
+
+        <div class="equation-builder">
+            <div class="left-side">
+                <h3>Left Side</h3>
+                <div id="leftTerms" class="terms">
+                    <!-- Terms will be added here dynamically -->
+                </div>
+                <button onclick="addTerm('left')" class="add-term-btn" title="Add a new term to the left side">
+                    <span class="btn-text">+ Add Term</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+
+            <div class="equation-separator">=</div>
+
+            <div class="right-side">
+                <h3>Right Side</h3>
+                <div id="rightTerms" class="terms">
+                    <!-- Terms will be added here dynamically -->
+                </div>
+                <button onclick="addTerm('right')" class="add-term-btn" title="Add a new term to the right side">
+                    <span class="btn-text">+ Add Term</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button onclick="solveEquation()" class="solve-btn" title="Find all solutions to the equation">
+                <span class="btn-text">Solve Equation</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button onclick="clearEquation()" class="clear-btn" title="Clear all terms and start over">
+                <span class="btn-text">Clear All</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+
+        <div class="results">
+            <div class="result-card">
+                <h3>Current Equation</h3>
+                <p id="equationDisplay" class="equation-text">-</p>
+            </div>
+            <div class="result-card">
+                <h3>Solutions</h3>
+                <div id="solutions" class="solutions-list">-</div>
+            </div>
+        </div>
+
+        <div class="visual-section">
+            <h3>Graph Visualization</h3>
+            <p class="graph-info">The graph shows where y = Left Side - Right Side. Solutions are where the line crosses y = 0.</p>
+            <canvas id="graphCanvas"></canvas>
+            <div class="graph-controls">
+                <button onclick="zoomIn()" class="control-btn" title="Zoom in to see more detail">
+                    <span class="btn-text">Zoom In</span>
+                    <div class="btn-glow"></div>
+                </button>
+                <button onclick="zoomOut()" class="control-btn" title="Zoom out to see more of the graph">
+                    <span class="btn-text">Zoom Out</span>
+                    <div class="btn-glow"></div>
+                </button>
+                <button onclick="resetZoom()" class="control-btn" title="Reset to default zoom level">
+                    <span class="btn-text">Reset</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </div>
+
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <p id="modalText"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

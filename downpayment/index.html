@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Downpayment Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="calculator-card">
+            <h1>Smart Downpayment Calculator</h1>
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="price">Product Price</label>
+                    <div class="input-wrapper">
+                        <span class="currency">₹</span>
+                        <input type="number" id="price" placeholder="Enter product price">
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="price-slider" min="0" max="10000000" step="1000">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="downpayment">Down Payment</label>
+                    <div class="input-wrapper">
+                        <span class="currency">₹</span>
+                        <input type="number" id="downpayment" placeholder="Enter down payment">
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="downpayment-slider" min="0" max="100" step="1">
+                        <span class="percentage">0%</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="interest">Interest Rate (%)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="interest" placeholder="11.5% (default)" step="0.1">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="term">Loan Term (Years)</label>
+                    <select id="term">
+                        <option value="1">1 Year</option>
+                        <option value="2">2 Years</option>
+                        <option value="3">3 Years</option>
+                        <option value="4">4 Years</option>
+                        <option value="5">5 Years</option>
+                    </select>
+                </div>
+
+                <div class="payment-frequency">
+                    <button class="active" data-frequency="monthly">Monthly</button>
+                    <button data-frequency="biweekly">Bi-weekly</button>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="emi-result">
+                    <h2>EMI Amount</h2>
+                    <div class="amount">₹0</div>
+                </div>
+
+                <div class="savings-info">
+                    <div class="total-interest">
+                        <h3>Total Interest</h3>
+                        <div class="amount">₹0</div>
+                    </div>
+                    <div class="interest-saved">
+                        <h3>Interest Saved</h3>
+                        <div class="amount">₹0</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="paymentChart"></canvas>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline"></div>
+                </div>
+            </div>
+
+            <button id="calculate" class="glow-button">Calculate</button>
+            <button id="reset" class="outline-button">Reset</button>
+        </div>
+
+        <div class="comparison-card">
+            <h2>Payment Schedule</h2>
+            <div class="schedule-container">
+                <table class="payment-table">
+                    <thead>
+                        <tr>
+                            <th>Payment No.</th>
+                            <th>EMI Amount</th>
+                            <th>Principal</th>
+                            <th>Interest</th>
+                            <th>Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

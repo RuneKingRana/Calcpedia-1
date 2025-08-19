@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator glass-panel">
+            <h1>Statistics Calculator</h1>
+            
+            <div class="input-section">
+                <div class="data-input">
+                    <textarea id="dataInput" placeholder="Enter numbers separated by commas, spaces, or new lines"></textarea>
+                    <div class="input-actions">
+                        <button id="clearBtn" class="icon-button" title="Clear Data">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                        <button id="sampleDataBtn" class="icon-button" title="Load Sample Data">
+                            <i class="fas fa-database"></i>
+                        </button>
+                        <button id="pasteBtn" class="icon-button" title="Paste from Clipboard">
+                            <i class="fas fa-clipboard"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="data-info">
+                    <span id="dataCount">0 numbers</span>
+                    <span id="dataRange">Range: -</span>
+                </div>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card glass-panel">
+                    <div class="result-header">
+                        <i class="fas fa-calculator"></i>
+                        <h3>Basic Statistics</h3>
+                    </div>
+                    <div class="result-content">
+                        <div class="stat-item">
+                            <span class="label">Mean</span>
+                            <span id="mean" class="value">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Median</span>
+                            <span id="median" class="value">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Mode</span>
+                            <span id="mode" class="value">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card glass-panel">
+                    <div class="result-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Dispersion</h3>
+                    </div>
+                    <div class="result-content">
+                        <div class="stat-item">
+                            <span class="label">Standard Deviation</span>
+                            <span id="stdDev" class="value">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Variance</span>
+                            <span id="variance" class="value">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Range</span>
+                            <span id="range" class="value">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card glass-panel">
+                    <div class="result-header">
+                        <i class="fas fa-percentage"></i>
+                        <h3>Percentiles</h3>
+                    </div>
+                    <div class="result-content">
+                        <div class="stat-item">
+                            <span class="label">Q1 (25th)</span>
+                            <span id="q1" class="value">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Q2 (50th)</span>
+                            <span id="q2" class="value">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Q3 (75th)</span>
+                            <span id="q3" class="value">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visualization-section glass-panel">
+                <div class="viz-header">
+                    <h3>Data Visualization</h3>
+                    <div class="viz-controls">
+                        <button class="viz-btn active" data-chart="histogram">
+                            <i class="fas fa-chart-bar"></i>
+                            Histogram
+                        </button>
+                        <button class="viz-btn" data-chart="box">
+                            <i class="fas fa-box"></i>
+                            Box Plot
+                        </button>
+                        <button class="viz-btn" data-chart="scatter">
+                            <i class="fas fa-dot-circle"></i>
+                            Scatter Plot
+                        </button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="statsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="analysis-section glass-panel">
+                <h3>Data Analysis</h3>
+                <div class="analysis-content">
+                    <div id="insights" class="insights">
+                        Enter data to see insights
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

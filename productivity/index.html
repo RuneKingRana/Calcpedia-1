@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Timer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="timer-card">
+            <h1>Productivity Timer</h1>
+            
+            <div class="timer-display">
+                <div class="progress-ring">
+                    <svg class="progress" viewBox="0 0 200 200">
+                        <circle class="progress-ring-bg" cx="100" cy="100" r="90"/>
+                        <circle class="progress-ring-circle" cx="100" cy="100" r="90"/>
+                    </svg>
+                    <div class="time">
+                        <span id="minutes">25</span>:<span id="seconds">00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mode-selector">
+                <button class="mode-btn active" data-time="25" data-mode="focus">
+                    <i class="fas fa-brain"></i>
+                    Focus
+                </button>
+                <button class="mode-btn" data-time="5" data-mode="short">
+                    <i class="fas fa-coffee"></i>
+                    Short Break
+                </button>
+                <button class="mode-btn" data-time="15" data-mode="long">
+                    <i class="fas fa-couch"></i>
+                    Long Break
+                </button>
+            </div>
+
+            <div class="controls">
+                <button id="startBtn" class="control-btn start">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button id="resetBtn" class="control-btn reset">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat">
+                    <span id="focusCount" class="stat-value">0</span>
+                    <span class="stat-label">Focus Sessions</span>
+                </div>
+                <div class="stat">
+                    <span id="totalTime" class="stat-value">0m</span>
+                    <span class="stat-label">Total Focus Time</span>
+                </div>
+                <div class="stat">
+                    <span id="streak" class="stat-value">0</span>
+                    <span class="stat-label">Daily Streak</span>
+                </div>
+            </div>
+
+            <div class="task-section">
+                <h3>Current Task</h3>
+                <div class="task-input">
+                    <input type="text" id="taskInput" placeholder="What are you working on?">
+                    <button id="saveTask" class="task-btn">
+                        <i class="fas fa-check"></i>
+                    </button>
+                </div>
+                <div class="task-history">
+                    <h4>Completed Tasks</h4>
+                    <ul id="taskList"></ul>
+                </div>
+            </div>
+
+            <div class="settings">
+                <button id="settingsBtn" class="settings-btn">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="settings-modal" id="settingsModal">
+            <div class="settings-content">
+                <h2>Settings</h2>
+                <div class="setting-item">
+                    <label>Auto-start Breaks</label>
+                    <label class="switch">
+                        <input type="checkbox" id="autoStartBreaks">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>Sound Notifications</label>
+                    <label class="switch">
+                        <input type="checkbox" id="soundEnabled" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>Dark Mode</label>
+                    <label class="switch">
+                        <input type="checkbox" id="darkMode" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <button id="closeSettings" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

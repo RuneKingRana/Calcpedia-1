@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(45deg, #1a1a1a, #2c3e50);
+        }
+
+        .calculator {
+            background: #333;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            width: 380px;
+        }
+
+        #display {
+            width: 100%;
+            height: 100px;
+            margin-bottom: 20px;
+            padding: 15px;
+            font-size: 1.8em;
+            text-align: right;
+            background: #c9e6ff;
+            border: none;
+            border-radius: 8px;
+            color: #1a1a1a;
+            font-family: 'Courier New', monospace;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        button {
+            padding: 15px 5px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            background: #4a4a4a;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background: #5a5a5a;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .function {
+            background: #2c3e50;
+            color: #fff;
+        }
+
+        .operator {
+            background: #e67e22;
+            color: white;
+        }
+
+        .number {
+            background: #4a4a4a;
+        }
+
+        .equals {
+            background: #27ae60;
+        }
+
+        .clear, .delete {
+            background: #c0392b;
+        }
+
+        .shift {
+            background: #8e44ad;
+        }
+
+        .alpha {
+            background: #2980b9;
+        }
+
+        .scientific {
+            background: #34495e;
+            color: #fff;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" readonly>
+        <div class="buttons">
+            <button class="shift">SHIFT</button>
+            <button class="alpha">ALPHA</button>
+            <button class="function">MODE</button>
+            <button class="clear" onclick="clearDisplay()">AC</button>
+            <button class="delete" onclick="backspace()">DEL</button>
+
+            <button class="scientific" onclick="calculateE()">e</button>
+            <button class="scientific" onclick="calculateExp()">exp</button>
+            <button class="scientific" onclick="calculateAbs()">|x|</button>
+            <button class="scientific" onclick="calculateRoot('2')">√x</button>
+            <button class="scientific" onclick="calculateRoot('3')">∛x</button>
+
+            <button class="function" onclick="calculateTrig('sin')">sin</button>
+            <button class="function" onclick="calculateTrig('cos')">cos</button>
+            <button class="function" onclick="calculateTrig('tan')">tan</button>
+            <button class="function" onclick="calculateLog('log')">log</button>
+            <button class="function" onclick="calculateLog('ln')">ln</button>
+
+            <button class="function" onclick="calculateInverse('sin')">sin⁻¹</button>
+            <button class="function" onclick="calculateInverse('cos')">cos⁻¹</button>
+            <button class="function" onclick="calculateInverse('tan')">tan⁻¹</button>
+            <button class="function" onclick="power('2')">x²</button>
+            <button class="function" onclick="power('y')">xʸ</button>
+
+            <button class="scientific" onclick="calculateMod()">mod</button>
+            <button class="scientific" onclick="calculatePercent()">%</button>
+            <button class="scientific" onclick="calculateRandom()">RND</button>
+            <button class="scientific" onclick="toggleSign()">±</button>
+            <button class="scientific" onclick="calculateReciprocal()">1/x</button>
+
+            <button class="number" onclick="appendToDisplay('7')">7</button>
+            <button class="number" onclick="appendToDisplay('8')">8</button>
+            <button class="number" onclick="appendToDisplay('9')">9</button>
+            <button class="operator" onclick="appendToDisplay('/')">/</button>
+            <button class="function" onclick="appendToDisplay('(')">(</button>
+
+            <button class="number" onclick="appendToDisplay('4')">4</button>
+            <button class="number" onclick="appendToDisplay('5')">5</button>
+            <button class="number" onclick="appendToDisplay('6')">6</button>
+            <button class="operator" onclick="appendToDisplay('*')">×</button>
+            <button class="function" onclick="appendToDisplay(')')">)</button>
+
+            <button class="number" onclick="appendToDisplay('1')">1</button>
+            <button class="number" onclick="appendToDisplay('2')">2</button>
+            <button class="number" onclick="appendToDisplay('3')">3</button>
+            <button class="operator" onclick="appendToDisplay('-')">-</button>
+            <button class="function" onclick="calculateFactorial()">n!</button>
+
+            <button class="number" onclick="appendToDisplay('0')">0</button>
+            <button class="number" onclick="appendToDisplay('.')">.</button>
+            <button class="equals" onclick="calculate()">=</button>
+            <button class="operator" onclick="appendToDisplay('+')">+</button>
+            <button class="function" onclick="calculatePi()">π</button>
+
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('display');
+        const PI = Math.PI;
+        const E = Math.E;
+
+        function appendToDisplay(value) {
+            display.value += value;
+        }
+
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        function backspace() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        function calculateTrig(func) {
+            try {
+                let value = parseFloat(display.value);
+                let result;
+                // Convert degrees to radians for calculation
+                switch(func) {
+                    case 'sin':
+                        result = Math.sin(value * Math.PI / 180);
+                        break;
+                    case 'cos':
+                        result = Math.cos(value * Math.PI / 180);
+                        break;
+                    case 'tan':
+                        if (value === 90 || value === 270) {
+                            display.value = 'Undefined';
+                            return;
+                        }
+                        result = Math.tan(value * Math.PI / 180);
+                        break;
+                }
+                // Round to 10 decimal places to avoid floating point errors
+                display.value = parseFloat(result.toFixed(10));
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+
+        function calculateInverse(func) {
+            try {
+                let value = parseFloat(display.value);
+                let result;
+                switch(func) {
+                    case 'sin':
+                        if (value < -1 || value > 1) {
+                            display.value = 'Invalid Input';
+                            return;
+                        }
+                        result = Math.asin(value) * 180 / Math.PI;
+                        break;
+                    case 'cos':
+                        if (value < -1 || value > 1) {
+                            display.value = 'Invalid Input';
+                            return;
+                        }
+                        result = Math.acos(value) * 180 / Math.PI;
+                        break;
+                    case 'tan':
+                        result = Math.atan(value) * 180 / Math.PI;
+                        break;
+                }
+                // Round to 10 decimal places
+                display.value = parseFloat(result.toFixed(10));
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+
+        function calculateLog(type) {
+            try {
+                let value = parseFloat(display.value);
+                let result;
+                
+                if (value <= 0) {
+                    display.value = 'Invalid Input';
+                    return;
+                }
+                
+                if (type === 'log') {
+                    result = Math.log10(value);
+                } else { // ln
+                    result = Math.log(value);
+                }
+                // Round to 10 decimal places
+                display.value = parseFloat(result.toFixed(10));
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+
+        function power(type) {
+            if (type === '2') {
+                try {
+                    let value = parseFloat(display.value);
+                    display.value = Math.pow(value, 2);
+                } catch (error) {
+                    display.value = 'Error';
+                }
+            } else {
+                appendToDisplay('^');
+            }
+        }
+
+        function calculateFactorial() {
+            try {
+                let num = parseInt(display.value);
+                let result = 1;
+                for(let i = 2; i <= num; i++) result *= i;
+                display.value = result;
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+
+        function calculatePi() {
+            display.value += Math.PI;
+        }
+
+        function calculateE() {
+            display.value += E;
+        }
+
+        function calculateExp() {
+            try {
+                let value = parseFloat(display.value);
+                display.value = Math.exp(value).toFixed(10);
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+
+        function calculateAbs() {
+            try {
+                let value = parseFloat(display.value);
+                display.value = Math.abs(value);
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+
+        function calculateRoot(n) {
+            try {
+                let value = parseFloat(display.value);
+                if (n === '2') {
+                    if (value < 0) {
+                        display.value = 'Invalid Input';
+                        return;
+                    }
+                    display.value = Math.sqrt(value).toFixed(10);
+                } else if (n === '3') {
+                    display.value = Math.cbrt(value).toFixed(10);
+                }
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+
+        function calculateMod() {
+            appendToDisplay('%');
+        }
+
+        function calculatePercent() {
+            try {
+                let value = parseFloat(display.value);
+                display.value = (value / 100).toFixed(10);
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+
+        function calculateRandom() {
+            display.value = Math.random().toFixed(10);
+        }
+
+        function toggleSign() {
+            try {
+                let value = parseFloat(display.value);
+                display.value = (-value).toString();
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+
+        function calculateReciprocal() {
+            try {
+                let value = parseFloat(display.value);
+                if (value === 0) {
+                    display.value = 'Undefined';
+                    return;
+                }
+                display.value = (1 / value).toFixed(10);
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+
+        function calculate() {
+            try {
+                let expression = display.value.replace('^', '**').replace('%', '/100*');
+                display.value = eval(expression);
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+    </script>
+</body>
+</html>

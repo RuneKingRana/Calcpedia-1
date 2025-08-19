@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Zone Converter</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator-card">
+            <h1>Time Zone Converter</h1>
+            
+            <div class="input-section">
+                <div class="time-input source">
+                    <label>Time</label>
+                    <div class="time-wrapper">
+                        <input type="time" id="sourceTime">
+                        <select id="sourceAmPm">
+                            <option value="AM">AM</option>
+                            <option value="PM">PM</option>
+                        </select>
+                    </div>
+                    <div class="timezone-wrapper">
+                        <select id="sourceTimezone" class="timezone-select">
+                            <!-- Timezones will be populated by JavaScript -->
+                        </select>
+                        <button id="swapBtn" class="swap-btn">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                        <select id="targetTimezone" class="timezone-select">
+                            <!-- Timezones will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="current-time">
+                        <button id="currentTimeBtn" class="current-btn">
+                            <i class="fas fa-clock"></i>
+                            Use Current Time
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="convert-btn" id="convertBtn">
+                <span class="btn-text">Convert Time</span>
+                <i class="fas fa-sync-alt"></i>
+            </button>
+
+            <div class="results-section">
+                <div class="result-card primary">
+                    <div class="time-info">
+                        <div class="time-display">
+                            <div class="source-display">
+                                <h3>Source</h3>
+                                <span id="sourceDisplay" class="time">--:-- --</span>
+                                <span id="sourceCity" class="city">Select timezone</span>
+                            </div>
+                            <div class="time-divider">
+                                <i class="fas fa-arrows-left-right"></i>
+                            </div>
+                            <div class="target-display">
+                                <h3>Target</h3>
+                                <span id="targetDisplay" class="time">--:-- --</span>
+                                <span id="targetCity" class="city">Select timezone</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="extra-info">
+                    <div class="info-card">
+                        <h3>Time Difference</h3>
+                        <div class="diff-info">
+                            <div class="stat">
+                                <span class="value" id="hourDiff">0</span>
+                                <span class="label">Hours</span>
+                            </div>
+                            <div class="stat">
+                                <span class="value" id="minuteDiff">0</span>
+                                <span class="label">Minutes</span>
+                            </div>
+                        </div>
+                        <div class="diff-status">
+                            <span id="diffStatus" class="status-text">Select timezones</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Local Details</h3>
+                        <div class="details-container">
+                            <div class="detail">
+                                <i class="fas fa-sun"></i>
+                                <span>Source: <span id="sourceDayPeriod">Day/Night</span></span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-moon"></i>
+                                <span>Target: <span id="targetDayPeriod">Day/Night</span></span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-calendar-day"></i>
+                                <span>Date Difference: <span id="dateDiff">Same day</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Quick Conversions</h3>
+                        <div class="quick-times" id="quickTimes">
+                            <!-- Quick time conversions will be added here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

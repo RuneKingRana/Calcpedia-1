@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interest Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="header">
+            <h1>Interest Calculator</h1>
+            <div class="mode-switch">
+                <button class="mode-btn active" data-mode="simple">Simple Interest</button>
+                <button class="mode-btn" data-mode="compound">Compound Interest</button>
+            </div>
+        </div>
+
+        <div class="calculator-grid">
+            <div class="main-sections">
+                <div class="input-section glass-panel">
+                    <div class="input-group">
+                        <label for="principal">Principal Amount</label>
+                        <input type="number" id="principal" placeholder="Enter amount" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="rate">Interest Rate (%)</label>
+                        <input type="number" id="rate" placeholder="Enter rate" min="0" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="time">Time Period</label>
+                        <div class="time-input">
+                            <input type="number" id="time" placeholder="Enter time" min="0">
+                            <select id="timeUnit">
+                                <option value="years">Years</option>
+                                <option value="months">Months</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group compound-only">
+                        <label for="frequency">Compound Frequency</label>
+                        <select id="frequency">
+                            <option value="1">Annually</option>
+                            <option value="2">Semi-annually</option>
+                            <option value="4">Quarterly</option>
+                            <option value="12">Monthly</option>
+                            <option value="365">Daily</option>
+                        </select>
+                    </div>
+                    <button id="calculate" class="glow-button">Calculate</button>
+                </div>
+
+                <div class="result-section glass-panel">
+                    <div class="result-header">Results</div>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="label">Principal Amount:</span>
+                            <span id="result-principal" class="value">$0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Interest Earned:</span>
+                            <span id="result-interest" class="value">$0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Total Amount:</span>
+                            <span id="result-total" class="value">$0.00</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Effective Rate:</span>
+                            <span id="result-effective-rate" class="value">0.00%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visualization-sections">
+                <div class="graph-section glass-panel">
+                    <canvas id="interestGraph"></canvas>
+                </div>
+
+                <div class="comparison-section glass-panel">
+                    <div class="comparison-header">
+                        <h3>Compare Rates</h3>
+                        <button id="addComparison" class="glow-button small">+ Add Rate</button>
+                    </div>
+                    <div id="comparisonResults" class="comparison-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
